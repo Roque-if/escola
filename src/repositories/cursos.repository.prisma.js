@@ -1,6 +1,6 @@
 import { prisma } from "../config/database.js";
 
-export class CursosRepositoryPrisma {
+export class AlunosRepositoryPrisma {
 
     async listarTodos() {
         return prisma.curso.findMany({ orderBy: { id: "asc" } });

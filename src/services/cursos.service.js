@@ -1,6 +1,6 @@
 
 
-export class CursosService {
+export class AlunosService {
     constructor(repository){
         this.repository = repository;
     }

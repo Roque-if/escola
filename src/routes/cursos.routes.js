@@ -1,14 +1,14 @@
 import {Router} from "express";
 
-import { CursosRepositoryPrisma } from "../repositories/cursos.repository.prisma.js";
-import { CursosService } from "../services/cursos.service.js";
+import { AlunosRepositoryPrisma } from "../repositories/cursos.repository.prisma.js";
+import { AlunosService } from "../services/cursos.service.js";
 import { CursosController } from "../controllers/cursos.controller.js";
 
 import {validarCurso} from "../middlewares/validacao.middleware.js";
 
 
-const respository = new CursosRepositoryPrisma();
-const service = new CursosService(respository);
+const respository = new AlunosRepositoryPrisma();
+const service = new AlunosService(respository);
 const controller = new CursosController(service);
 
 const router = Router(); //um mini-app só de rotas

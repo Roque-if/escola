@@ -13,4 +13,7 @@ export class TurmasRepositoryPrisma {
     async criar(dados) {
         return prisma.turma.create({ data: dados, include: { curso: true } });
     }
+    async buscarPorId(id) {
+    return prisma.turma.findUnique({ where: { id }, include: { curso: true } });
+}
 }

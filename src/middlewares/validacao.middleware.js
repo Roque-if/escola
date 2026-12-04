@@ -32,7 +32,7 @@ export function validarCurso(req, res, next) {
     next();
 }
 
-const CODIGO = /^[A-Z]{2,4}-\d{3}$/; 
+const CODIGO = /^[A-Z]{2,4}-\d{3}$/;
 const SEMESTRE = /^\d{4}\.[12]$/; // ex.: POO-101
 // ex.: 2026.1
 export function validarCriacaoTurma(req, res, next) {
@@ -43,5 +43,42 @@ export function validarCriacaoTurma(req, res, next) {
     if (!Number.isInteger(vagas) || vagas < 1 || vagas > 60) erros.push("vagas deve ser um inteiro entre 1 e 60");
     if (!Number.isInteger(cursoId) || cursoId < 1) erros.push("cursoId deve ser um inteiro válido");
     if (erros.length > 0) return res.status(400).json({ erros });
+    next();
+}
+
+const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+export function validarCriacaoAluno(req, res, next) {
+    const { nome, email, matricula, dataNascimento } = req.body;
+    const erros = [];
+    if (typeof nome !== "string" || nome.trim().length < 3 || nome.trim().length > 80)
+        erros.push("nome deve ser texto de 3 a 80 caracteres");
+    if (typeof email !== "string" || !EMAIL.test(email)) erros.push("email deve ter um formato válido");
+    if (typeof matricula !== "string" || !/^\d{10}$/.test(matricula)) erros.push("matricula deve ter 10 dígitos");
+    const nasc = new Date(dataNascimento);
+    if (Number.isNaN(nasc.getTime())) {
+        erros.push("dataNascimento deve ser uma data válida (AAAA-MM-DD)");
+    } else {
+        const idade = Math.floor((Date.now() - nasc.getTime()) / (365.25 * 24 * 3600 * 1000));
+        if (idade < 15) erros.push("aluno deve ter ao menos 15 anos");
+    }
+    if (erros.length > 0) return res.status(400).json({ erros });
+    next();
+}
+
+export function validarCriacaoMatricula(req, res, next) {
+
+    const { alunoId, turmaId, nota } = req.body;
+
+    const erros = [];
+
+    if (!Number.isInteger(alunoId) || alunoId < 1) erros.push("alunoId deve ser um inteiro válido");
+
+    if (!Number.isInteger(turmaId) || turmaId < 1) erros.push("turmaId deve ser um inteiro válido");
+
+    if (nota !== undefined && (typeof nota !== "number" || nota < 0 || nota > 10))
+        erros.push("nota, se enviada, deve ser um número entre 0 e 10");
+
+    if (erros.length > 0) return res.status(400).json({ erros });
+    
     next();
 }

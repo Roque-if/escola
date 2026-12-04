@@ -6,7 +6,8 @@ import { TurmasController } from "../controllers/turmas.controller.js";
 import { validarCriacaoTurma } from "../middlewares/validacao.middleware.js";
 
 const turmasRepository = new TurmasRepositoryPrisma();
-const cursosRepository = new CursosRepositoryPrisma(); 
+const cursosRepository = new CursosRepositoryPrisma();
+
 const service = new TurmasService(turmasRepository, cursosRepository);
 const controller = new TurmasController(service);
 
